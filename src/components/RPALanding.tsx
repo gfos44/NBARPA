@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -104,21 +104,7 @@ const journeyOptions: JourneyOption[] = [
 export const RPALanding: React.FC = () => {
   const navigate = useNavigate();
   const { startTour, pageVisible, tourActive, visibleCards } = useTour();
-  const [activePlayers, setActivePlayers] = useState(523);
-  const [mentorshipHours, setMentorshipHours] = useState(1247);
-  const [successStories, setSuccessStories] = useState(89);
   const [showQuickQuiz, setShowQuickQuiz] = useState(false);
-
-  // Animate counters on mount
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActivePlayers(prev => prev < 530 ? prev + 1 : prev);
-      setMentorshipHours(prev => prev < 1250 ? prev + 1 : prev);
-      setSuccessStories(prev => prev < 92 ? prev + 1 : prev);
-    }, 50);
-    
-    return () => clearInterval(timer);
-  }, []);
 
   const handleJourneySelect = (journey: JourneyOption) => {
     if (journey.available) {
@@ -159,36 +145,6 @@ export const RPALanding: React.FC = () => {
               direct access to our alumni network, and the proven Five Pillars framework.
             </p>
             
-            {/* Success Metrics */}
-            <div className="grid grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
-              <motion.div 
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.2 }}
-                className="bg-white/10 backdrop-blur rounded-xl p-4 border border-white/20"
-              >
-                <div className="text-3xl font-bold text-orange-400">{activePlayers}+</div>
-                <div className="text-white/80 text-sm">Players Connected</div>
-              </motion.div>
-              <motion.div 
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.3 }}
-                className="bg-white/10 backdrop-blur rounded-xl p-4 border border-white/20"
-              >
-                <div className="text-3xl font-bold text-orange-400">{mentorshipHours.toLocaleString()}+</div>
-                <div className="text-white/80 text-sm">Mentorship Hours</div>
-              </motion.div>
-              <motion.div 
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ delay: 0.4 }}
-                className="bg-white/10 backdrop-blur rounded-xl p-4 border border-white/20"
-              >
-                <div className="text-3xl font-bold text-orange-400">{successStories}%</div>
-                <div className="text-white/80 text-sm">Success Rate</div>
-              </motion.div>
-            </div>
             
             {/* Primary CTA and Secondary Actions */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
